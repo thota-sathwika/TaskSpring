@@ -12,22 +12,29 @@ DATABASE_URL = os.getenv(
     "DATABASE_URL",
     "postgresql://tracker:tracker_dev_password@localhost:5432/project_tracker",
 )
-_url = urlparse(DATABASE_URL)
-_ssl_mode = parse_qs(_url.query).get("sslmode", [""])[0].lower()
-_connection_args = {
-    "host": _url.hostname or "localhost",
-    "port": _url.port or 5432,
-    "database": unquote(_url.path.lstrip("/")),
-    "user": unquote(_url.username or ""),
-    "password": unquote(_url.password or ""),
-    "timeout": 10,
-}
-if _ssl_mode in {"require", "verify-ca", "verify-full"}:
-    _connection_args["ssl_context"] = True if _ssl_mode == "require" else ssl.create_default_context()
-    if _ssl_mode == "verify-ca":
-        _connection_args["ssl_context"].check_hostname = False
-elif _ssl_mode == "disable":
-    _connection_args["ssl_context"] = False
+
+
+def _connection_args_for(database_url: str) -> dict:
+    parsed_url = urlparse(database_url)
+    ssl_mode = parse_qs(parsed_url.query).get("sslmode", [""])[0].lower()
+    args = {
+        "host": parsed_url.hostname or "localhost",
+        "port": parsed_url.port or 5432,
+        "database": unquote(parsed_url.path.lstrip("/")),
+        "user": unquote(parsed_url.username or ""),
+        "password": unquote(parsed_url.password or ""),
+        "timeout": 10,
+    }
+    if ssl_mode in {"require", "verify-ca", "verify-full"}:
+        args["ssl_context"] = True if ssl_mode == "require" else ssl.create_default_context()
+        if ssl_mode == "verify-ca":
+            args["ssl_context"].check_hostname = False
+    elif ssl_mode == "disable":
+        args["ssl_context"] = False
+    return args
+
+
+_connection_args = _connection_args_for(DATABASE_URL)
 pg8000.dbapi.paramstyle = "format"
 MIGRATIONS_DIR = Path(__file__).resolve().parent.parent / "sql"
 
@@ -64,6 +71,20 @@ class DatabaseConnection:
         else:
             cursor.execute(statement, params)
         return DictCursor(cursor)
+
+
+@contextmanager
+def _migration_connection(database_url: str):
+    """Use a short-lived direct connection for schema migrations when provided."""
+    connection = pg8000.dbapi.connect(**_connection_args_for(database_url))
+    try:
+        yield DatabaseConnection(connection)
+        connection.commit()
+    except Exception:
+        connection.rollback()
+        raise
+    finally:
+        connection.close()
 
 
 class DatabasePool:
@@ -127,7 +148,8 @@ pool = DatabasePool(max_size=int(os.getenv("DB_POOL_SIZE", "8")))
 
 @asynccontextmanager
 async def lifespan_pool():
-    with pool.connection() as conn:
+    migration_url = os.getenv("DATABASE_URL_UNPOOLED", DATABASE_URL)
+    with _migration_connection(migration_url) as conn:
         conn.execute(
             "CREATE TABLE IF NOT EXISTS schema_migrations "
             "(name TEXT PRIMARY KEY, applied_at TIMESTAMPTZ NOT NULL DEFAULT now())"
@@ -141,5 +163,8 @@ async def lifespan_pool():
             for statement in migration.read_text(encoding="utf-8").split(";"):
                 if statement.strip():
                     conn.execute(statement)
-            conn.execute("INSERT INTO schema_migrations (name) VALUES (%s)", (migration.name,))
+            conn.execute(
+                "INSERT INTO schema_migrations (name) VALUES (%s) ON CONFLICT (name) DO NOTHING",
+                (migration.name,),
+            )
     yield

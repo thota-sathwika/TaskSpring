@@ -41,15 +41,15 @@ You need Python 3.11 or newer and a running PostgreSQL database. Docker Desktop 
 ### 1. Get the code
 
 ```powershell
-git clone https://github.com/YOUR-GITHUB-USERNAME/YOUR-REPOSITORY.git
-cd YOUR-REPOSITORY
+git clone https://github.com/thota-sathwika/TaskSpring.git
+cd TaskSpring
 ```
 
 If you already have this folder, open a terminal in the project folder and continue with step 2.
 
 ### 2. Configure PostgreSQL
 
-Create a PostgreSQL database and login role, then set `DATABASE_URL` in your terminal. For the Compose defaults, use:
+Create a PostgreSQL database and login role, then set `DATABASE_URL` in your terminal. TaskSpring loads ignored `.env.local` and `.env` files for local runs, so it can use Neon CLI's pulled connection values directly. For the Compose defaults, use:
 
 ```text
 postgresql://tracker:tracker_dev_password@localhost:5432/project_tracker
@@ -81,13 +81,13 @@ Copy `.env.example` to `.env` and set SMTP values to enable deadline email remin
 Create an empty repository on GitHub. Do not add a README or license there if you already have those files locally. Then run these commands from the project folder, replacing the URL with your own repository URL:
 
 ```powershell
-git remote add origin https://github.com/YOUR-GITHUB-USERNAME/YOUR-REPOSITORY.git
+git remote add origin https://github.com/thota-sathwika/TaskSpring.git
 git add .
 git commit -m "Prepare TaskSpring for deployment"
 git push -u origin main
 ```
 
-If `git remote add origin` says `origin` already exists, update it with `git remote set-url origin https://github.com/YOUR-GITHUB-USERNAME/YOUR-REPOSITORY.git`, then push. Git ignores `.env`, `.venv`, and Python cache files through `.gitignore`.
+If `git remote add origin` says `origin` already exists, update it with `git remote set-url origin https://github.com/thota-sathwika/TaskSpring.git`, then push. Git ignores `.env`, `.env.local`, `.venv`, and Python cache files through `.gitignore`.
 
 ## Deploy on Vercel
 
@@ -101,6 +101,7 @@ TaskSpring's FastAPI app can run as a Vercel Python Function. PostgreSQL remains
    | Variable | Value |
    | --- | --- |
    | `DATABASE_URL` | Your PostgreSQL pooled connection URL, including `sslmode=require` if required by your provider |
+   | `DATABASE_URL_UNPOOLED` | The direct (non-pooled) PostgreSQL connection URL, used only to apply schema migrations |
    | `COOKIE_SECURE` | `true` |
    | `DB_POOL_SIZE` | `1` |
    | `CRON_SECRET` | A long, random secret used to protect the reminder endpoint |

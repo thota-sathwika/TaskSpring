@@ -7,6 +7,7 @@ TaskSpring is a single web service: FastAPI serves the dashboard and API, and Po
 Configure these values in the hosting provider's service settings:
 
 - `DATABASE_URL`: the provider's PostgreSQL connection URL. Use a private/internal connection URL when the provider offers one.
+- `DATABASE_URL_UNPOOLED`: optional direct PostgreSQL URL for schema migrations when the application URL is pooled. Neon provides this separately; migrations use it when present and otherwise fall back to `DATABASE_URL`.
 - `COOKIE_SECURE`: `true` for the HTTPS deployment.
 - `DB_POOL_SIZE`: optional; defaults to `8`. Keep this compatible with the database's connection limit and the number of app instances.
 - `PORT`: supplied by many hosts; the container reads it and defaults to `8000`.
@@ -29,11 +30,11 @@ Do not use the local development password from `compose.yaml` for a hosted datab
 
 ## Deploy on Vercel
 
-Vercel detects the FastAPI app in `app/main.py` and deploys it as a Python Function. PostgreSQL is a separate managed service; Vercel's Postgres Marketplace integrations can provide one. Use that provider's pooled connection URL and enable TLS (`sslmode=require`) in `DATABASE_URL`.
+Vercel detects the FastAPI app in `app/main.py` and deploys it as a Python Function. PostgreSQL is a separate managed service. Use the pooled connection URL in `DATABASE_URL` for app requests and the direct connection URL in `DATABASE_URL_UNPOOLED` for SQL migrations; enable TLS (`sslmode=require`) in both URLs when required by the provider.
 
-1. Push the project files to your GitHub repository. The `.env` and `.venv` files are ignored by Git.
+1. Push the project files to your GitHub repository. `.env`, `.env.local`, and `.venv` are ignored by Git.
 2. In Vercel, choose **Add New → Project**, import the GitHub repository, and keep the project root as the Root Directory. Let Vercel detect FastAPI; no Docker setup is needed.
-3. Add a PostgreSQL database through a Vercel Marketplace integration (for example, Neon). Copy its pooled PostgreSQL connection URL into the Vercel project's `DATABASE_URL` environment variable.
+3. Add a PostgreSQL database through a Vercel Marketplace integration (for example, Neon). Set the pooled connection URL as `DATABASE_URL` and the direct connection URL as `DATABASE_URL_UNPOOLED` in Vercel's environment variables. Neon CLI `env pull` provides both values for local development.
 4. Add `COOKIE_SECURE=true`, `DB_POOL_SIZE=1`, and `CRON_SECRET` as environment variables. Add `OPENAI_API_KEY` to enable the coach, and the SMTP variables to enable email delivery. Keep all secrets in Vercel, not in GitHub.
 5. Deploy, then check `https://YOUR-VERCEL-DOMAIN/health` and create an account.
 

@@ -1,5 +1,8 @@
 .env
+.env.local
 .vercel/
 .venv/
 __pycache__/
 *.py[cod]
+.neon
+node_modules/
