@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7f2">
+  <title>Sign in — TaskSpring</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/styles.css">
+  <link rel="stylesheet" href="/assets/auth.css">
+</head>
+<body class="auth-page">
+  <main class="auth-layout">
+    <section class="welcome-panel">
+      <a class="brand auth-brand" href="/"><span class="brand-mark">T</span><span>TaskSpring</span></a>
+      <div class="welcome-copy"><div class="eyebrow">MAKE SPACE FOR GOOD WORK</div><h1>Bring the next step<br>into <em>focus.</em></h1><p>Projects, people, and progress. All moving in the same direction.</p></div>
+      <div class="orbit-art" aria-hidden="true"><div class="orbit-ring ring-one"></div><div class="orbit-ring ring-two"></div><div class="orbit-core">T</div><span class="orbit-dot dot-one"></span><span class="orbit-dot dot-two"></span><span class="orbit-dot dot-three"></span><div class="float-card"><span class="float-check">✓</span><div><strong>One step closer</strong><small>Project momentum, in view</small></div></div></div>
+      <div class="welcome-footer">A calmer way to move projects forward.</div>
+    </section>
+    <section class="auth-panel">
+      <div class="mobile-brand"><a class="brand" href="/"><span class="brand-mark">T</span><span>TaskSpring</span></a></div>
+      <div class="auth-card">
+        <div class="auth-heading"><span class="eyebrow">YOUR PROJECT SPACE</span><h2 id="auth-title">Welcome back</h2><p id="auth-subtitle">Sign in to pick up where you left off.</p></div>
+        <div class="auth-tabs" role="tablist"><button id="tab-login" class="auth-tab active" type="button" role="tab">Sign in</button><button id="tab-signup" class="auth-tab" type="button" role="tab">Create account</button></div>
+        <form id="auth-form">
+          <label id="name-field" class="auth-field" hidden>Your name<input name="display_name" autocomplete="name" maxlength="80" placeholder="How should we address you?"></label>
+          <label class="auth-field">Email address<input name="email" type="email" autocomplete="email" required maxlength="254" placeholder="you@example.com"></label>
+          <label class="auth-field">Password<input name="password" type="password" autocomplete="current-password" required minlength="10" maxlength="128" placeholder="At least 10 characters"><small id="password-hint" hidden>Use at least 10 characters.</small></label>
+          <div id="auth-error" class="auth-error" role="alert" aria-live="polite"></div>
+          <button id="auth-submit" class="button button-dark auth-submit" type="submit">Sign in <span>→</span></button>
+        </form>
+        <p class="auth-privacy"><span>◈</span> Your workspace is private to your account.</p>
+      </div>
+      <div class="auth-bottom">TASKSPRING <span>·</span> PROJECT TRACKER</div>
+    </section>
+  </main>
+  <script src="/assets/login.js"></script>
+</body>
+</html>
