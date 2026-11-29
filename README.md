@@ -12,7 +12,7 @@ docker compose up --build
 
 Then open [http://localhost:8000](http://localhost:8000).
 
-**Live demo:** [Open TaskSpring on Vercel](https://task-spring-bxrtma8zu-thota-sathwika.vercel.app/) · [PostgreSQL health check](https://task-spring-bxrtma8zu-thota-sathwika.vercel.app/health)
+**Live demo:** [Open TaskSpring on Vercel](https://task-spring-beryl.vercel.app/) · [Submitted deployment URL](https://task-spring-bxrtma8zu-thota-sathwika.vercel.app/) · [PostgreSQL health check](https://task-spring-beryl.vercel.app/health)
 
 Create an account on the live site, then create a project to get started.
 
@@ -214,8 +214,9 @@ Open [http://127.0.0.1:8000](http://127.0.0.1:8000).
 
 ## Deployment
 
-**Live Vercel app:** [https://task-spring-bxrtma8zu-thota-sathwika.vercel.app/](https://task-spring-bxrtma8zu-thota-sathwika.vercel.app/)<br>
-**PostgreSQL health check:** [https://task-spring-bxrtma8zu-thota-sathwika.vercel.app/health](https://task-spring-bxrtma8zu-thota-sathwika.vercel.app/health)
+**Stable live Vercel app:** [https://task-spring-beryl.vercel.app/](https://task-spring-beryl.vercel.app/)<br>
+**Submitted deployment URL:** [https://task-spring-bxrtma8zu-thota-sathwika.vercel.app/](https://task-spring-bxrtma8zu-thota-sathwika.vercel.app/)<br>
+**PostgreSQL health check:** [https://task-spring-beryl.vercel.app/health](https://task-spring-beryl.vercel.app/health)
 
 Vercel hosts the FastAPI app; Neon hosts the PostgreSQL database. The database is a separate managed service. Push changes to the connected main branch to trigger a Vercel deployment. Configure DATABASE_URL, DATABASE_URL_UNPOOLED, COOKIE_SECURE, DB_POOL_SIZE, and CRON_SECRET in the Vercel project settings. For full hosting notes and optional integrations, see [DEPLOYMENT.md](DEPLOYMENT.md).
 
