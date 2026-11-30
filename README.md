@@ -25,10 +25,9 @@ TaskSpring brings these activities together in one workspace. Each task can incl
 - Project and overall progress summaries
 - Skill map and learning opportunities
 - Light and dark themes
-- Optional deadline reminder emails
-- Optional AI Coach for planning suggestions
+- Optional deadline reminder emails.
 
-Email reminders require SMTP configuration. The AI Coach requires an OpenAI API key.
+Email reminders require SMTP configuration.
 
 ## Architecture
 
@@ -92,7 +91,7 @@ users 1 ─────< auth_sessions
 3. Add tasks with status, priority, due date, skills, and acceptance criteria.
 4. Update tasks as work progresses.
 5. Review project summaries and overall progress.
-6. Use the optional AI Coach and email reminders when configured.
+6. Use optional email reminders when SMTP is configured.
 
 ## Technology Stack
 
@@ -109,7 +108,6 @@ users 1 ─────< auth_sessions
 | SQL | Database schema and migrations |
 | Vercel | Application deployment |
 | SMTP | Optional email reminders |
-| OpenAI API | Optional AI Coach |
 
 ## 📁 Project Structure
 
@@ -157,8 +155,6 @@ TaskSpring/
 | GET | `/projects/{project_id}/summary` | Get project progress |
 | GET | `/projects/{project_id}/skills` | Get project skills |
 | GET | `/portfolio/summary` | Get overall progress |
-| GET | `/ai/status` | Check AI Coach configuration |
-| POST | `/ai/chat` | Use the optional AI Coach |
 
 Interactive API documentation is available at `/docs`. The OpenAPI schema is at `/api/schema.json`.
 
@@ -313,8 +309,6 @@ After deployment, check:
 | `SMTP_USERNAME` | SMTP username |
 | `SMTP_PASSWORD` | SMTP password |
 | `SMTP_FROM` | Sender email address |
-| `OPENAI_API_KEY` | Enables the AI Coach |
-| `OPENAI_MODEL` | AI model used by the coach |
 
 Never commit `.env`, `.env.local`, or real database credentials.
 
