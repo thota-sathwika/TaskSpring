@@ -1,0 +1,14 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "functions": {
+    "app/main.py": {
+      "includeFiles": "{web/**,sql/**}"
+    }
+  },
+  "crons": [
+    {
+      "path": "/internal/cron/email-reminders",
+      "schedule": "30 3 * * *"
+    }
+  ]
+}

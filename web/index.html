@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f7f4">
+  <title>TaskSpring — Project Tracker</title>
+  <script>try { if (localStorage.getItem("taskspring-theme") === "dark") document.documentElement.dataset.theme = "dark"; } catch (_) {}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/styles.css">
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <a class="brand" href="/app/" aria-label="TaskSpring home"><span class="brand-mark">T</span><span>TaskSpring</span></a>
+      <div class="sidebar-bottom">
+        <div class="db-card"><span class="db-indicator"></span><div><strong>PostgreSQL</strong><small id="db-status">Checking connection…</small></div></div>
+        <div class="avatar" id="user-avatar">O</div><div class="profile"><strong id="user-name">Account</strong><small id="user-email">Signed in</small></div><button id="sign-out" class="sign-out">Sign out</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar"><div class="breadcrumb">TaskSpring <span>/</span> Overview</div><div class="topbar-actions"><button id="theme-toggle" class="theme-toggle" type="button" aria-pressed="false">◐ Dark mode</button><span class="secure-label"><i></i> Private workspace</span></div></header>
+      <section class="page-heading">
+        <div><div class="eyebrow">PROJECT OVERVIEW</div><h1>Projects</h1><p class="subheading">A clear view of what’s moving and what needs attention.</p></div>
+        <button id="new-project-open" class="button button-dark"><span>＋</span> New project</button>
+      </section>
+
+      <div class="toolbar"><label class="project-picker-label" for="project-select">CURRENT PROJECT</label><select id="project-select" aria-label="Choose project"></select><button id="rename-project-open" class="button button-light" disabled>Rename</button><span id="project-description" class="project-description"></span></div>
+
+      <section class="stats" aria-label="Project summary">
+        <article class="stat-card"><span class="stat-label">TOTAL TASKS</span><strong id="stat-total">—</strong><span class="stat-note">in this project</span><span class="stat-icon icon-lilac">▤</span></article>
+        <article class="stat-card"><span class="stat-label">IN PROGRESS</span><strong id="stat-progress">—</strong><span class="stat-note">currently moving</span><span class="stat-icon icon-blue">↗</span></article>
+        <article class="stat-card"><span class="stat-label">COMPLETED</span><strong id="stat-done">—</strong><span class="stat-note">tasks finished</span><span class="stat-icon icon-green">✓</span></article>
+        <article class="stat-card completion-card"><span class="stat-label">COMPLETION</span><strong><span id="stat-percent">—</span><small>%</small></strong><div class="progress-track"><span id="progress-bar"></span></div></article>
+      </section>
+
+      <section class="portfolio-card" aria-label="Overview of projects">
+        <div class="portfolio-heading"><div><h2>Overview of projects</h2><p>See your projects finished and still in progress.</p></div><span class="portfolio-mark">✦</span></div>
+        <div class="portfolio-stats"><div><strong id="portfolio-total">—</strong><span>Total projects</span></div><div><strong id="portfolio-completed">—</strong><span>Completed</span></div><div><strong id="portfolio-remaining">—</strong><span>Remaining</span></div></div>
+        <small class="portfolio-note">A project is complete when it has at least one task and every task is marked Done.</small>
+        <small class="portfolio-note">Deadline reminders go to your account email one day before the due date when SMTP email is configured.</small>
+      </section>
+
+      <section class="skill-map-card"><div class="skill-map-heading"><div><h2>Skill map</h2><p>See which skills your project is building.</p></div><span class="skill-map-mark">✳</span></div><div id="skill-map" class="skill-map-list"><div class="skill-map-empty">Skills from your tasks will appear here.</div></div></section>
+
+      <section class="opportunities-card"><div class="opportunities-heading"><div><h2>Learning opportunities</h2><p>Possible next steps based on the skills in this project.</p></div><span class="opportunities-mark">↗</span></div><div id="opportunities-list" class="opportunities-list"><p class="skill-map-empty">Add skills to tasks to see suggested learning paths.</p></div><small class="opportunities-note">Suggestions are based on task tags; they don’t assess your real-world skill level.</small></section>
+
+      <section class="coach-card" aria-label="TaskSpring AI Coach"><div class="coach-heading"><div><h2>TaskSpring AI Coach</h2><p>Ask about next steps, deadlines, or the skills in this project.</p></div><span class="coach-mark">✦</span></div><div id="coach-messages" class="coach-messages" role="log" aria-live="polite"><div class="coach-message coach-assistant">Hi! I can help you plan the next step using this project’s tasks and skills.</div></div><div id="coach-status" class="coach-status" role="status">Check the coach status…</div><div class="coach-prompts"><button type="button" data-coach-prompt="What should I work on next?">What next?</button><button type="button" data-coach-prompt="Which skills should I focus on next?">Skills to focus on</button></div><form id="coach-form" class="coach-form"><label class="sr-only" for="coach-input">Ask the AI Coach</label><textarea id="coach-input" name="message" rows="2" maxlength="1200" placeholder="Ask the project coach…" required></textarea><button class="button button-dark" type="submit">Ask <span>→</span></button></form><small class="coach-privacy">Your message and this project’s task details are sent to OpenAI to generate a reply. Chat history stays in this browser page and is not saved in TaskSpring.</small></section>
+
+      <section class="content-card">
+        <div class="content-heading"><div><h2>Tasks</h2><p>Keep the next steps visible.</p></div><div class="task-controls"><select id="status-filter" aria-label="Filter tasks"><option value="">All statuses</option><option value="todo">To do</option><option value="in_progress">In progress</option><option value="blocked">Blocked</option><option value="done">Done</option></select><button id="new-task-open" class="button button-green">＋ Add task</button></div></div>
+        <div class="table-wrap"><table><thead><tr><th>TASK</th><th>SKILLS NEEDED</th><th>STATUS</th><th>PRIORITY</th><th>DUE DATE</th><th>ACTIONS</th></tr></thead><tbody id="task-list"></tbody></table><div id="empty-state" class="empty-state" hidden><div class="empty-icon">✳</div><strong>No tasks here yet</strong><span>Add a task to give this project its first next step.</span></div></div>
+      </section>
+      <div id="message" class="message" role="status" aria-live="polite"></div>
+      <footer>TaskSpring <span>·</span> Projects, milestones & tasks</footer>
+    </main>
+  </div>
+
+  <dialog id="project-dialog"><form id="project-form" method="dialog"><div class="dialog-top"><div><span class="eyebrow">GET STARTED</span><h2>New project</h2></div><button class="close-button" type="button" data-close="project-dialog" aria-label="Close">×</button></div><label>Project name<input name="name" required maxlength="160" placeholder="e.g. Website refresh"></label><label>Description<textarea name="description" rows="3" placeholder="What are you working toward?"></textarea></label><div class="dialog-actions"><button type="button" class="button button-light" data-close="project-dialog">Cancel</button><button class="button button-dark" type="submit">Create project</button></div></form></dialog>
+
+  <dialog id="rename-dialog"><form id="rename-form" method="dialog"><div class="dialog-top"><div><span class="eyebrow">PROJECT SETTINGS</span><h2>Rename project</h2></div><button class="close-button" type="button" data-close="rename-dialog" aria-label="Close">×</button></div><label>Project name<input name="name" required maxlength="160"></label><label>Description<textarea name="description" rows="3"></textarea></label><div class="dialog-actions"><button type="button" class="button button-light" data-close="rename-dialog">Cancel</button><button class="button button-dark" type="submit">Save changes</button></div></form></dialog>
+
+  <dialog id="task-dialog"><form id="task-form" method="dialog"><div class="dialog-top"><div><span class="eyebrow">MAKE PROGRESS</span><h2>New task</h2></div><button class="close-button" type="button" data-close="task-dialog" aria-label="Close">×</button></div><label>Task title<input name="title" required maxlength="240" placeholder="What needs to get done?"></label><label>Description<textarea name="description" rows="3" placeholder="Add a little context"></textarea></label><div class="form-row"><label>Priority<select name="priority"><option value="1">1 · Low</option><option value="2">2 · Normal</option><option value="3" selected>3 · Medium</option><option value="4">4 · High</option><option value="5">5 · Urgent</option></select></label><label>Due date<input name="due_date" type="date"></label></div><label>Skills needed<input name="required_skills" placeholder="e.g. UX design, Figma, writing"><small class="field-hint">Separate skills with commas.</small></label><label>Acceptance criteria<textarea name="acceptance_criteria" rows="2" placeholder="How will you know this task is complete?"></textarea></label><div class="dialog-actions"><button type="button" class="button button-light" data-close="task-dialog">Cancel</button><button class="button button-dark" type="submit">Add task</button></div></form></dialog>
+
+  <dialog id="edit-task-dialog"><form id="edit-task-form" method="dialog"><div class="dialog-top"><div><span class="eyebrow">UPDATE TASK</span><h2>Edit task</h2></div><button class="close-button" type="button" data-close="edit-task-dialog" aria-label="Close">×</button></div><label>Task title<input name="title" required maxlength="240"></label><label>Description<textarea name="description" rows="3"></textarea></label><div class="form-row"><label>Status<select name="status"><option value="todo">To do</option><option value="in_progress">In progress</option><option value="blocked">Blocked</option><option value="done">Done</option></select></label><label>Priority<select name="priority"><option value="1">1 · Low</option><option value="2">2 · Normal</option><option value="3">3 · Medium</option><option value="4">4 · High</option><option value="5">5 · Urgent</option></select></label></div><label>Due date<input name="due_date" type="date"><small class="field-hint">Add a deadline to receive an email reminder when SMTP is configured. Leave blank to remove the deadline.</small></label><label>Skills needed<input name="required_skills"><small class="field-hint">Separate skills with commas.</small></label><label>Acceptance criteria<textarea name="acceptance_criteria" rows="2"></textarea></label><div class="dialog-actions"><button type="button" class="button button-light" data-close="edit-task-dialog">Cancel</button><button class="button button-dark" type="submit">Save task</button></div></form></dialog>
+  <script src="/assets/app.js"></script>
+</body>
+</html>
