@@ -96,31 +96,35 @@ users 1 ─────< auth_sessions
 | OpenAI Responses API | Optional AI Coach |
 
 
+
+## 📁 Project Structure
+
+```text
 TaskSpring/
 │
 ├── app/
-│   ├── main.py
-│   └── db.py
+│   ├── main.py                  # FastAPI application and API routes
+│   └── db.py                    # Database connection and migrations
 │
 ├── sql/
-│   ├── 001_initial.sql
+│   ├── 001_initial.sql          # Initial database schema
 │   ├── 002_accounts_and_task_details.sql
-│   └── 003_email_reminders.sql
+│   │                              # Accounts and task details
+│   └── 003_email_reminders.sql  # Email reminder database changes
 │
 ├── web/
-│   ├── login.html
-│   ├── index.html
-│   ├── app.js
-│   └── styles.css
+│   ├── index.html               # Main application page
+│   └── app.js                   # Frontend application logic
 │
-├── .env.example
-├── .gitignore
-├── .python-version
-├── DEPLOYMENT.md
-├── README.md
-├── requirements.txt
-├── vercel.json
-└── VIDEO_DEMO.md
+├── .env.example                 # Environment variable template
+├── .gitignore                   # Files excluded from Git
+├── .python-version              # Python runtime version
+├── DEPLOYMENT.md                # Deployment instructions
+├── README.md                    # Project documentation
+├── requirements.txt             # Python dependencies
+├── vercel.json                  # Vercel deployment configuration
+└── VIDEO_DEMO.md                # Demo video information
+```
 
 
 ## API routes
