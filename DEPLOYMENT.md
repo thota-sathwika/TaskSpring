@@ -23,7 +23,7 @@ The transaction pooler is suitable for short-lived serverless application connec
    - `COOKIE_SECURE=true`.
    - `DB_POOL_SIZE=1`.
    - `CRON_SECRET` — a long random secret if scheduled reminders are enabled.
-4. Optionally add SMTP settings for reminder emails and `OPENAI_API_KEY` for the AI Coach.
+4. Optionally add SMTP settings for email reminders.
 5. Redeploy after adding the variables.
 6. Visit `/health` on the deployed domain. It should return an `ok` status when the database is reachable.
 7. Register a test account and create a project. Confirm that its records appear in Supabase **Table Editor**.
@@ -42,7 +42,6 @@ On application startup, TaskSpring creates `schema_migrations` and applies each 
 | `SMTP_HOST`, `SMTP_PORT`, `SMTP_USERNAME`, `SMTP_PASSWORD`, `SMTP_FROM` | Optional email delivery settings |
 | `SMTP_USE_TLS`, `SMTP_USE_SSL` | SMTP encryption settings |
 | `EMAIL_REMINDER_DAYS` | Reminder lead time; defaults to one day |
-| `OPENAI_API_KEY`, `OPENAI_MODEL` | Optional AI Coach configuration |
 
 ## Scheduled reminders
 
