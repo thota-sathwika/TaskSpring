@@ -95,26 +95,33 @@ users 1 ─────< auth_sessions
 | SMTP | Optional deadline reminder emails |
 | OpenAI Responses API | Optional AI Coach |
 
-## Project structure
 
-```text
-app/
-  main.py       FastAPI routes, authentication, reminders, and AI Coach
-  db.py         PostgreSQL connection pool and migration runner
-sql/
-  001_initial.sql
-  002_accounts_and_task_details.sql
-  003_email_reminders.sql
-web/
-  login.html    Sign-in and account creation page
-  index.html    Project dashboard
-  app.js        Dashboard behavior and API requests
-  styles.css    Light and dark theme styles
-.env.example    Example environment configuration
-vercel.json     Vercel settings and scheduled reminder endpoint
-DEPLOYMENT.md   Supabase and Vercel deployment instructions
-VIDEO_DEMO.md  Suggested YouTube walkthrough
-```
+TaskSpring/
+│
+├── app/
+│   ├── main.py
+│   └── db.py
+│
+├── sql/
+│   ├── 001_initial.sql
+│   ├── 002_accounts_and_task_details.sql
+│   └── 003_email_reminders.sql
+│
+├── web/
+│   ├── login.html
+│   ├── index.html
+│   ├── app.js
+│   └── styles.css
+│
+├── .env.example
+├── .gitignore
+├── .python-version
+├── DEPLOYMENT.md
+├── README.md
+├── requirements.txt
+├── vercel.json
+└── VIDEO_DEMO.md
+
 
 ## API routes
 
