@@ -327,15 +327,15 @@ The SQL migrations create the TaskSpring schema in the new Supabase project. The
 - Managing application authentication and sessions.
 - Deploying a full-stack application using Vercel.
 
-## 🚀 Live Demo
 
-**Live Application:** [TaskSpring](https://task-spring-beryl.vercel.app/)
+## 🔗 Project Links
 
-**API Health Check:** [Check Application Status](https://task-spring-beryl.vercel.app/health)
+- 💻 **GitHub Repository:** [TaskSpring](https://github.com/thota-sathwika/TaskSpring)
+- 🌐 **Live Application:** [Open TaskSpring](https://task-spring-beryl.vercel.app/)
+- 📝 **Medium Article:** [Building TaskSpring](https://medium.com/@sathwikapatel577/building-taskspring-a-project-and-task-management-3c696bca11c8)
+- 🎥 **Complete Application Walkthrough:** [Watch on YouTube](https://youtu.be/aM26MZKgzyU)
+- 🗄️ **PostgreSQL Database Demo:** [Watch on YouTube](https://youtu.be/Izfp7Lyfgg4)
 
-## 🎥 YouTube Demo
-
-**Project Demonstration:** [Watch TaskSpring on YouTube](ADD_YOUR_YOUTUBE_VIDEO_LINK_HERE)
 
 ## 👨‍💻 Author
 
